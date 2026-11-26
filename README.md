@@ -9,7 +9,7 @@ Exploratory data analysis of global space missions (1957–2020): cleaning, feat
 ## Progress
 
 - [x] **Profile the raw data** (`01_profile_data.py`)
-- [ ] Clean the data
+- [x] **Clean the data** (`02_clean_data.py`)
 - [ ] Feature engineering
 - [ ] Exploratory analysis and visualizations
 - [ ] Summary of findings
@@ -24,10 +24,20 @@ Exploratory data analysis of global space missions (1957–2020): cleaning, feat
 - **One hidden duplicate** (a CASC Long March 2D launch, Nov 2008) that only shows up after dropping the two leftover `Unnamed` index columns.
 - `Location` doesn't always end in a country (e.g. "Barents Sea", "Pacific Ocean", "New Mexico").
 
+## Cleaning: what changed
+
+`02_clean_data.py` fixes the issues above and saves `data/Space_Cleaned.csv`:
+
+- Dropped the two `Unnamed` index columns, then removed the hidden duplicate: **4,324 -> 4,323 rows**.
+- Parsed `Datum` into real datetimes (stripped `' UTC'`, then a date-only fallback): **126 unparsed dates -> 0**.
+- Converted launch cost to numbers after removing commas and spaces: **963 valid values**, mean ~$154M, max $5,000M.
+- Stripped whitespace from `Company Name` (56 companies, unchanged).
+
 ## How to run
 
 ```bash
 pip install -r requirements.txt
 python 01_profile_data.py                     # reads data/Space_Corrected.csv
 python 01_profile_data.py path/to/file.csv    # or pass a path
+python 02_clean_data.py                       # writes data/Space_Cleaned.csv
 ```
