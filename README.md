@@ -10,9 +10,11 @@ Exploratory data analysis of global space missions (1957–2020): cleaning, feat
 
 - [x] **Profile the raw data** (`01_profile_data.py`)
 - [x] **Clean the data** (`02_clean_data.py`)
-- [ ] Feature engineering
-- [ ] Exploratory analysis and visualizations
+- [x] **Feature engineering** (`NASA_Mission_Analysis.ipynb`, Day 3)
+- [ ] Exploratory analysis: who launches and how reliably
+- [ ] Exploratory analysis: trends over time, window functions, cost
 - [ ] Summary of findings
+- [ ] Limitations and final polish
 
 ## Profiling: what the raw data looks like
 
@@ -33,6 +35,16 @@ Exploratory data analysis of global space missions (1957–2020): cleaning, feat
 - Converted launch cost to numbers after removing commas and spaces: **963 valid values**, mean ~$154M, max $5,000M.
 - Stripped whitespace from `Company Name` (56 companies, unchanged).
 
+## Feature engineering
+
+The analysis continues in `NASA_Mission_Analysis.ipynb` (Google Colab). It repeats the profiling and cleaning steps, then adds:
+
+- `Year`, `Decade`, `Month` from the launch date
+- `Success`: 1 if the mission fully succeeded, else 0 (partial and prelaunch failures count as failures), so the column's mean is the success rate
+- `Country`: the launch-site country, with non-country locations (Barents Sea, Gran Canaria, ...) mapped using the company that launched from them
+- `Rocket Name` and `Payload`, split from `Detail`
+- `Era`: Space Race (1957–1991) vs Modern (1992–2020)
+
 ## How to run
 
 ```bash
@@ -41,3 +53,5 @@ python 01_profile_data.py                     # reads data/Space_Corrected.csv
 python 01_profile_data.py path/to/file.csv    # or pass a path
 python 02_clean_data.py                       # writes data/Space_Cleaned.csv
 ```
+
+Or open `NASA_Mission_Analysis.ipynb` in Google Colab, choose **Runtime → Run all**, and upload `Space_Corrected.csv` when asked.
