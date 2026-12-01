@@ -12,7 +12,7 @@ Exploratory data analysis of global space missions (1957–2020): cleaning, feat
 - [x] **Clean the data** (`02_clean_data.py`)
 - [x] **Feature engineering** (`NASA_Mission_Analysis.ipynb`, Day 3)
 - [x] **Exploratory analysis: who launches and how reliably** (Day 4)
-- [ ] Exploratory analysis: trends over time, window functions, cost
+- [x] **Exploratory analysis: trends over time, window functions, cost** (Day 5)
 - [ ] Summary of findings
 - [ ] Limitations and final polish
 
